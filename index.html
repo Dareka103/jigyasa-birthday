@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jigyasa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+
+        /* Class to fade out images */
+.fade-out {
+    opacity: 0 !important;
+    transition: opacity 2s ease-in-out !important;
+}
+
+/* Class to fade in the final button */
+.fade-in-slow {
+    opacity: 0;
+    display: block !important;
+    animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Center the final surprise container over the gallery */
+#final-surprise-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 300;
+    width: 100%;
+    text-align: center;
+}
+
+        .heart-particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 20px;
+    z-index: 999;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Added glow to the links for extra "Neon" feel */
+.final-link {
+    /* ... (previous styles) ... */
+    animation: neon-pulse 1.5s infinite alternate;
+}
+
+@keyframes neon-pulse {
+    from { box-shadow: 0 0 10px #ff1493; }
+    to { box-shadow: 0 0 30px #ff1493, 0 0 40px #ff00ff; }
+}
+
+        /* Shaking Gift Box Animation */
+.shaking-box {
+    font-size: 80px;
+    display: inline-block;
+    animation: shake 0.5s infinite;
+    filter: drop-shadow(0 0 10px #ff1493);
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Container for the final surprise */
+#final-surprise-container {
+    width: 100%;
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 20px;
+}
+
+/* Neon Style for Final Links */
+.final-link {
+    display: inline-block;
+    margin: 15px;
+    padding: 12px 30px;
+    font-size: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    border: 2px solid #ff1493;
+    border-radius: 50px;
+    box-shadow: 0 0 15px #ff1493, inset 0 0 5px #ff1493;
+    text-shadow: 0 0 5px #ff1493;
+    transition: 0.3s;
+    background: rgba(255, 20, 147, 0.1);
+}
+
+.final-link:hover {
+    background: #ff1493;
+    color: #000;
+    box-shadow: 0 0 35px #ff1493;
+}
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black Background */
+            overflow: hidden; /* Keeps scrollbars away */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Sacramento', cursive;
+        }
+
+        /* --- BACKGROUND HEARTS --- */
+        .bg-heart-container {
+            position: absolute;
+            bottom: -50px;
+            animation: rise linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-heart {
+            color: #ff1493;
+            text-shadow: 0 0 10px #ff1493, 0 0 20px #ff1493;
+            animation: beat 1s infinite ease-in-out;
+            display: block;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        /* --- CENTRAL NEON SIGN --- */
+        .main-container {
+            position: relative;
+            width: 90vw;
+            max-width: 650px; /* Slightly wider to fit text */
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1s ease; /* Smooth fade out */
+        }
+
+        .main-container.beat-animation {
+            animation: beat 1.5s infinite ease-in-out; /* Slow beat for main heart */
+        }
+
+        /* SVG Heart Styling */
+        svg.neon-heart {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #ff1493; /* Deep Pink */
+            stroke-width: 10; /* Thickness of neon tube */
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* The Neon Glow Effect */
+            filter: drop-shadow(0 0 10px #ff1493) drop-shadow(0 0 20px #ff1493);
+        }
+
+        /* --- CONTENT INSIDE HEART --- */
+        .content-wrapper {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            width: 75%;
+            height: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* BUTTON STYLES */
+        button {
+            padding: 12px 25px;
+            font-family: 'Sacramento', cursive;
+            font-size: 1.8rem;
+            color: #fff;
+            background: transparent;
+            border: 2px solid #ff1493;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff1493;
+            transition: 0.3s;
+            text-shadow: 0 0 5px #ff1493;
+            outline: none;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #ff1493;
+            color: #000;
+            box-shadow: 0 0 30px #ff1493;
+        }
+
+        #giftBtn {
+            display: none; /* Hidden initially */
+            background-color: rgba(255, 20, 147, 0.1);
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0% { transform: scale(1); box-shadow: 0 0 15px #ff1493; }
+            50% { transform: scale(1.1); box-shadow: 0 0 30px #ff1493; }
+            100% { transform: scale(1); box-shadow: 0 0 15px #ff1493; }
+        }
+
+        /* TEXT MESSAGE */
+        #message-box {
+            color: #ff69b4; /* Lighter pink for text readability */
+            font-size: 1.6rem;
+            line-height: 1.3;
+            text-shadow: 0 0 10px #ff1493;
+            display: none; /* Hidden initially */
+            min-height: 150px; /* Reserves space so heart doesn't jump */
+        }
+
+        /* Cursor for typing effect */
+        .cursor {
+            border-right: 2px solid #ff1493;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        /* --- GIFT GALLERY (HIDDEN INITIALLY) --- */
+        #gallery-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto; /* Allow scrolling if many images */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .gallery-image {
+            width: 250px; /* Adjust size as needed */
+            height: auto;
+            object-fit: contain;
+            margin: 15px;
+            border: 5px solid #fff;
+            border-bottom: 30px solid #fff; /* Polaroid look */
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            opacity: 0; /* Start hidden for animation */
+            transform: translateY(50px) rotate(0deg);
+            transition: transform 0.3s;
+            background-color: #fff;
+        }
+
+        .gallery-image:hover {
+            z-index: 101;
+            transform: scale(1.2) !important; /* Pop out on hover */
+            box-shadow: 0 0 40px #ff1493;
+        }
+
+        /* Animation class for images appearing */
+        .pop-up {
+            animation: floatUp 1s forwards ease-out;
+        }
+
+        @keyframes floatUp {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(var(--rotation));
+            }
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes blink {
+            from, to { border-color: #ff1493; }
+            50% { border-color: transparent; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="birthdayMusic" loop>
+    <source src="love-me.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+    <div class="main-container beat-animation" id="mainContainer">
+        <svg class="neon-heart" viewBox="0 0 512 512">
+            <path d="M256 448l-30.164-27.211C118.718 322.442 48 258.61 48 179.095 48 114.221 97.918 64 162.4 64c36.399 0 70.717 16.742 93.6 43.947C278.882 80.742 313.199 64 349.6 64 414.082 64 464 114.221 464 179.095c0 79.516-70.719 143.348-177.836 241.694L256 448z"/>
+        </svg>
+
+        <div class="content-wrapper">
+            <button id="startBtn" onclick="startSurprise()">Press Me</button>
+            <div id="message-box"></div>
+            <button id="giftBtn" onclick="openGift()">Click to receive gift 🎁</button>
+        </div>
+    </div>
+
+    <div id="gallery-container">
+        <img src="image_0.png" class="gallery-image" alt="Photo Collage 1">
+        <img src="image_1.png" class="gallery-image" alt="Photo Collage 2">
+        <img src="image_2.png" class="gallery-image" alt="Photo Collage 3">
+        <img src="image_3.png" class="gallery-image" alt="Photo Collage 4">
+    </div>
+
+    <div id="final-surprise-container" style="display:none;">
+    <button id="finalSurpriseBtn" onclick="showGiftBox()">Click for one final surprise</button>
+    
+    <div id="gift-box-wrapper" style="display:none; cursor: pointer;" onclick="unwrapGift()">
+        <div class="shaking-box">🎁</div>
+        <p style="color: #ff69b4; font-size: 1.4rem; text-shadow: 0 0 5px #ff1493;">Click the box to open!</p>
+    </div>
+
+    <div id="final-links" style="display:none;">
+        <a href="https://open.spotify.com/playlist/5baSE2eJFdVilrVZ6mGPff?si=1be973b568134d2d" target="_blank" class="final-link">🎵 Our Playlist</a>
+        <a href="http://salty.co.in/" target="_blank" class="final-link">💝 Your Gift</a>
+    </div>
+</div>
+    
+
+    <script>
+        // --- TYPEWRITER EFFECT CONFIGURATION ---
+        const messageText = "Happy 19th birthday jigyasa, hope you enjoy your day and have lots of fun. i love you a lot baby and will be there to celebrate many more birthdays like this in the future, aapka fav bihari";
+        const speed = 60; // Typing speed in milliseconds
+
+        function startSurprise() {
+            const btn = document.getElementById('startBtn');
+            const msgBox = document.getElementById('message-box');
+            const music = document.getElementById('birthdayMusic'); // Get the audio element
+
+    // Start playing music
+    music.play().catch(error => {
+        console.log("Audio play failed: ", error);
+    });
+            // Hide button
+            btn.style.display = 'none';
+            
+            // Show message box
+            msgBox.style.display = 'block';
+            // Add cursor blinking effect class
+            msgBox.classList.add('cursor');
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < messageText.length) {
+                    msgBox.innerHTML += messageText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    // Remove cursor effect when done
+                    msgBox.classList.remove('cursor');
+                    // Show the Gift Button after text finishes
+                    setTimeout(() => {
+                        document.getElementById('giftBtn').style.display = 'inline-block';
+                    }, 500);
+                }
+            }
+            typeWriter();
+        }
+
+        function openGift() {
+    const mainContainer = document.getElementById('mainContainer');
+    const gallery = document.getElementById('gallery-container');
+    const images = document.querySelectorAll('.gallery-image');
+
+    mainContainer.style.opacity = '0';
+    
+    setTimeout(() => {
+        mainContainer.style.display = 'none';
+        gallery.style.display = 'flex';
+        
+        // 1. Pop up images one by one
+        images.forEach((img, index) => {
+            setTimeout(() => {
+                const randomRotation = (Math.random() * 20) - 10 + 'deg';
+                img.style.setProperty('--rotation', randomRotation);
+                img.classList.add('pop-up');
+
+                // 2. Once all images are shown, start the 15-second countdown
+                if (index === images.length - 1) {
+                    
+                    setTimeout(() => {
+                        // 3. Make photos vanish
+                        images.forEach(photo => {
+                            photo.classList.add('fade-out');
+                        });
+
+                        // 4. Make the final surprise button appear slowly in front
+                        const finalContainer = document.getElementById('final-surprise-container');
+                        finalContainer.classList.add('fade-in-slow');
+                        
+                    }, 15000); // 15 seconds delay
+                }
+            }, index * 400);
+        });
+    }, 1000);
+}
+
+        // --- BACKGROUND HEARTS GENERATOR ---
+        function createRisingHeart() {
+            const heartContainer = document.createElement('div');
+            heartContainer.classList.add('bg-heart-container');
+            
+            const heart = document.createElement('span');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤';
+
+            // Randomize styling
+            const size = Math.random() * 20 + 10 + 'px';
+            heart.style.fontSize = size;
+            
+            // Random horizontal position (0 to 100vw)
+            heartContainer.style.left = Math.random() * 100 + 'vw';
+            
+            // Random animation duration for rising (3s to 8s)
+            heartContainer.style.animationDuration = Math.random() * 5 + 3 + 's';
+            
+            // Assemble and append
+            heartContainer.appendChild(heart);
+            document.body.appendChild(heartContainer);
+
+            // Cleanup after animation finishes
+            setTimeout(() => {
+                heartContainer.remove();
+            }, 8000);
+        }
+
+        // Generate a heart every 300ms
+        setInterval(createRisingHeart, 300);
+
+        function openGift() {
+    const mainContainer = document.getElementById('mainContainer');
+    const gallery = document.getElementById('gallery-container');
+    const images = document.querySelectorAll('.gallery-image');
+
+    mainContainer.style.opacity = '0';
+    
+    setTimeout(() => {
+        mainContainer.style.display = 'none';
+        gallery.style.display = 'flex';
+        gallery.style.flexDirection = 'column'; // Stack images then the button
+        
+        images.forEach((img, index) => {
+            setTimeout(() => {
+                const randomRotation = (Math.random() * 20) - 10 + 'deg';
+                img.style.setProperty('--rotation', randomRotation);
+                img.classList.add('pop-up');
+                
+                // When the last image appears, wait 1.5s then show the final button
+                if (index === images.length - 1) {
+                    setTimeout(() => {
+                        document.getElementById('final-surprise-container').style.display = 'block';
+                        // Scroll to the bottom to make sure she sees the button
+                        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    }, 1500);
+                }
+            }, index * 400);
+        });
+    }, 1000);
+}
+
+function showGiftBox() {
+    document.getElementById('finalSurpriseBtn').style.display = 'none';
+    document.getElementById('gift-box-wrapper').style.display = 'block';
+}
+
+function unwrapGift() {
+    const wrapper = document.getElementById('gift-box-wrapper');
+    
+    // 1. Trigger Professional Confetti
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff1493', '#ff69b4', '#ffffff', '#ff00ff']
+    });
+
+    // 2. Trigger your Heart Explosion
+    createExplosion();
+
+    // 3. Visual feedback for the box
+    wrapper.innerHTML = "<div style='font-size:80px;'>✨</div>";
+    
+    // 4. Reveal links
+    setTimeout(() => {
+        wrapper.style.display = 'none';
+        document.getElementById('final-links').style.display = 'block';
+    }, 800);
+}
+
+function createExplosion() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.innerHTML = '❤️';
+        heart.style.left = '50vw';
+        heart.style.top = '50vh';
+        
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 300 + 100;
+        const tx = Math.cos(angle) * velocity + 'px';
+        const ty = Math.sin(angle) * velocity + 'px';
+        
+        heart.style.setProperty('--tx', tx);
+        heart.style.setProperty('--ty', ty);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+    }
+}
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
